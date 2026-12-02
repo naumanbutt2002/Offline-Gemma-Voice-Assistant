@@ -75,6 +75,7 @@ constexpr int N_UBATCH = 128;
 llama_model * g_model = nullptr;
 llama_context * g_ctx = nullptr;
 common_sampler * g_sampler = nullptr;
+common_params_sampling g_sparams;  // kept so each reply can get a fresh sampler
 common_batch g_batch;
 
 // Exact mirror of the tokens held in the KV cache for sequence 0 (position i == index i).
@@ -125,6 +126,23 @@ void log_callback(ggml_log_level level, const char * text, void * /*user*/) {
 // ---- Helpers --------------------------------------------------------------------------------
 
 int64_t now_us() { return ggml_time_us(); }
+
+// Forwards llama.cpp's model-load progress (0..1) to a Kotlin LoadProgressListener. Runs on the
+// thread that called nativeLoad, so the JNIEnv from that call is valid here.
+struct ProgressBridge {
+    JNIEnv * env;
+    jobject listener;
+    jmethodID on_progress;
+};
+
+bool progress_callback(float progress, void * user_data) {
+    auto * bridge = static_cast<ProgressBridge *>(user_data);
+    bridge->env->CallVoidMethod(bridge->listener, bridge->on_progress, static_cast<jfloat>(progress));
+    if (bridge->env->ExceptionCheck()) {
+        bridge->env->ExceptionClear();  // a failing listener must not abort the load
+    }
+    return true;
+}
 
 std::string jbytes_to_string(JNIEnv * env, jbyteArray arr) {
     if (arr == nullptr) return {};
@@ -314,7 +332,7 @@ JNI_FN(nativeBackendCount)(JNIEnv *, jclass) {
 
 extern "C" JNIEXPORT jint JNICALL
 JNI_FN(nativeLoad)(JNIEnv * env, jclass, jstring jPath, jboolean useMmap, jint nCtx, jint nThreads,
-                   jfloat temperature, jint topK, jfloat topP) {
+                   jfloat temperature, jint topK, jfloat topP, jobject progressListener) {
     free_all();
 
     const std::string path = jstring_to_string(env, jPath);
@@ -322,6 +340,19 @@ JNI_FN(nativeLoad)(JNIEnv * env, jclass, jstring jPath, jboolean useMmap, jint n
     llama_model_params mparams = llama_model_default_params();
     mparams.n_gpu_layers = 0;
     mparams.load_mode = useMmap ? LLAMA_LOAD_MODE_MMAP : LLAMA_LOAD_MODE_NONE;
+
+    ProgressBridge bridge{env, progressListener, nullptr};
+    if (progressListener != nullptr) {
+        jclass cls = env->GetObjectClass(progressListener);
+        bridge.on_progress = env->GetMethodID(cls, "onProgress", "(F)V");
+        env->DeleteLocalRef(cls);
+        if (bridge.on_progress != nullptr) {
+            mparams.progress_callback = progress_callback;
+            mparams.progress_callback_user_data = &bridge;
+        } else {
+            env->ExceptionClear();
+        }
+    }
 
     LOGI("loading model %s (mmap=%d, n_ctx=%d, threads=%d)", path.c_str(), (int) useMmap, nCtx, nThreads);
     g_model = llama_model_load_from_file(path.c_str(), mparams);
@@ -350,7 +381,8 @@ JNI_FN(nativeLoad)(JNIEnv * env, jclass, jstring jPath, jboolean useMmap, jint n
     }
     g_batch = common_batch(g_ctx);
 
-    common_params_sampling sparams;
+    common_params_sampling & sparams = g_sparams;
+    sparams = common_params_sampling();
     sparams.temp = temperature;
     sparams.top_k = topK;
     sparams.top_p = topP;
@@ -522,7 +554,16 @@ JNI_FN(nativePrepare)(JNIEnv * env, jclass, jlong generationId, jobjectArray jRo
          tokens.size(), n_reuse, tokens.size() - n_reuse, prompt_us / 1000.0);
 
     // Fresh sampler state per reply; feed it the recent prompt for penalty-style samplers.
-    common_sampler_reset(g_sampler);
+    // A new sampler with a new seed per reply: common_sampler_reset() re-seeds with the same seed,
+    // which made "Try again" repeat the previous answer word for word.
+    g_sparams.seed = static_cast<uint32_t>(now_us());
+    common_sampler * fresh = common_sampler_init(g_model, g_sparams);
+    if (fresh != nullptr) {
+        common_sampler_free(g_sampler);
+        g_sampler = fresh;
+    } else {
+        common_sampler_reset(g_sampler);
+    }
     const size_t n_hist = std::min(tokens.size(), static_cast<size_t>(64));
     for (size_t i = tokens.size() - n_hist; i < tokens.size(); ++i) {
         common_sampler_accept(g_sampler, tokens[i], false);

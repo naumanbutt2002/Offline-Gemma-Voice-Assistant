@@ -76,8 +76,12 @@ sealed interface GenerationEvent {
 interface LlmEngine {
     val isLoaded: Boolean
 
-    /** Loads a GGUF file from a local path. Unloads any previous model first. Throws [LlmException] on failure. */
-    suspend fun load(modelPath: String, config: LlmConfig = LlmConfig()): LoadStats
+    /**
+     * Loads a GGUF file from a local path. Unloads any previous model first. Throws [LlmException] on failure.
+     * [onProgress] gets llama.cpp's weight-loading progress from 0 to 1, on the engine thread, possibly
+     * many times per second; after 1 the engine still creates the context before returning.
+     */
+    suspend fun load(modelPath: String, config: LlmConfig = LlmConfig(), onProgress: (Float) -> Unit = {}): LoadStats
 
     /**
      * Streams a reply to the last USER message in [messages] (the full conversation so far, oldest first).
