@@ -68,6 +68,7 @@ internal object LlamaNative {
         temperature: Float,
         topK: Int,
         topP: Float,
+        progressListener: LoadProgressListener?,
     ): Int
 
     @JvmStatic external fun nativeModelDescription(): String
@@ -100,4 +101,9 @@ internal object LlamaNative {
 
     /** Frees model, context and sampler. */
     @JvmStatic external fun nativeUnload()
+}
+
+/** Called from native code (on the engine thread) with model-load progress from 0 to 1. */
+internal fun interface LoadProgressListener {
+    fun onProgress(progress: Float)
 }

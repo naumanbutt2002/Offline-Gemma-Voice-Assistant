@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chat screen: top bar, empty state, messages, composer, reply details and privacy sheets. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Top bar -->
+    <string name="chat_app_title">Offline Assistant</string>
+    <string name="chat_on_device">On-device · %1$s</string>
+    <string name="chat_on_device_action">Show privacy details</string>
+    <string name="chat_new_chat">New chat</string>
+    <string name="chat_settings">Settings</string>
+
+    <!-- Empty state -->
+    <string name="chat_empty_title">What can I help with?</string>
+    <string name="chat_empty_body">Runs on this phone. Works in airplane mode.</string>
+    <string name="chat_suggestion_explain_label">Explain</string>
+    <string name="chat_suggestion_explain_text">how a rainbow forms</string>
+    <string name="chat_suggestion_explain_prompt">Explain how a rainbow forms</string>
+    <string name="chat_suggestion_write_label">Write</string>
+    <string name="chat_suggestion_write_text">a four-line poem about the monsoon</string>
+    <string name="chat_suggestion_write_prompt">Write a four-line poem about the monsoon</string>
+    <string name="chat_suggestion_tips_label">Tips</string>
+    <string name="chat_suggestion_tips_text">to save battery on my phone</string>
+    <string name="chat_suggestion_tips_prompt">Tips to save battery on my phone</string>
+    <string name="chat_suggestion_hindi_label" translatable="false">हिंदी</string>
+    <string name="chat_suggestion_hindi_text" translatable="false">मुझे एक छोटी कहानी सुनाओ</string>
+    <string name="chat_suggestion_hindi_prompt" translatable="false">मुझे एक छोटी कहानी सुनाओ</string>
+
+    <!-- Messages -->
+    <string name="chat_typing">Writing a reply</string>
+    <string name="chat_live_speed">%1$s tok/s</string>
+    <string name="chat_live_speed_description">Writing at %1$s tokens per second</string>
+    <string name="chat_stats_stopped">stopped</string>
+    <string name="chat_stats_token_limit">token limit</string>
+    <string name="chat_reply_details">Reply details</string>
+    <string name="chat_copy_reply">Copy reply</string>
+    <string name="chat_try_again">Try again</string>
+    <string name="chat_copied">Copied</string>
+    <string name="chat_reply_empty_stopped">Stopped before the first word.</string>
+    <string name="chat_reply_empty">The model returned an empty reply.</string>
+    <string name="chat_jump_to_latest">Jump to latest message</string>
+
+    <!-- Composer -->
+    <string name="chat_message_placeholder">Message</string>
+    <string name="chat_message_replying">Replying…</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_stop">Stop reply</string>
+    <string name="chat_disclaimer">A small model can be wrong. Check facts that matter.</string>
+
+    <!-- Reply details sheet -->
+    <string name="chat_details_title">Reply details</string>
+    <string name="chat_details_subtitle">Measured on this phone for this reply</string>
+    <string name="chat_close">Close</string>
+    <string name="chat_details_first_word">First word after</string>
+    <string name="chat_details_first_word_note">from tapping send</string>
+    <string name="chat_details_speed">Speed</string>
+    <string name="chat_details_speed_unit">tok/s</string>
+    <string name="chat_details_speed_note">while writing the reply</string>
+    <string name="chat_details_prompt">Prompt</string>
+    <plurals name="chat_details_reused">
+        <item quantity="one">%1$d reused from earlier turns</item>
+        <item quantity="other">%1$d reused from earlier turns</item>
+    </plurals>
+    <string name="chat_details_none_reused">none reused</string>
+    <string name="chat_details_reply">Reply</string>
+    <string name="chat_details_reply_finished">finished on its own</string>
+    <string name="chat_details_reply_stopped">stopped by you</string>
+    <string name="chat_details_reply_limit">hit the token limit</string>
+    <string name="chat_details_memory">Peak app memory</string>
+    <string name="chat_details_memory_unit">GB</string>
+    <string name="chat_details_memory_of_device">of %1$s on this phone</string>
+    <string name="chat_details_not_measured">–</string>
+    <string name="chat_details_setup">Setup</string>
+    <plurals name="chat_details_tokens_unit">
+        <item quantity="one">token</item>
+        <item quantity="other">tokens</item>
+    </plurals>
+    <plurals name="chat_details_threads">
+        <item quantity="one">%1$d thread</item>
+        <item quantity="other">%1$d threads</item>
+    </plurals>
+    <!-- "2048 context": the context window size in tokens, not a count of things. -->
+    <string name="chat_details_context" tools:ignore="PluralsCandidate">%1$d context</string>
+    <string name="chat_copy_numbers">Copy stats</string>
+    <string name="chat_done">Done</string>
+
+    <!-- Privacy sheet -->
+    <string name="chat_privacy_title">Runs on this phone</string>
+    <string name="chat_privacy_body">%1$s answers with this phone\'s own processor. What you type is not sent anywhere.</string>
+    <string name="chat_privacy_no_internet">No internet permission</string>
+    <string name="chat_privacy_no_internet_note">Android does not let the app go online at all.</string>
+    <string name="chat_privacy_no_backup">Android backup and transfer off</string>
+    <string name="chat_privacy_no_backup_note">Chats and models are not copied to the cloud or to a new phone.</string>
+    <string name="chat_privacy_not_saved">Chats are cleared when the app closes</string>
+    <string name="chat_privacy_not_saved_note">Messages are kept in memory only, never written to storage.</string>
+    <string name="chat_privacy_model">Model file</string>
+    <string name="chat_privacy_model_facts">%1$s · Loaded in %2$s</string>
+</resources>

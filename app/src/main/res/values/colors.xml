@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#3949AB</color>
-    <color name="window_background">#FBF8FF</color>
+    <!-- Brand teal; matches ui/theme/Color.kt. -->
+    <color name="ic_launcher_background">#0B6E5F</color>
+    <!-- Paper / Night: the window and splash background before Compose draws. -->
+    <color name="window_background">#F6F5F1</color>
 </resources>
