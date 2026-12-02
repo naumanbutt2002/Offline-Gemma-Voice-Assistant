@@ -7,6 +7,8 @@ plugins {
 android {
     namespace = "io.github.naumanbutt2002.offlineassistant"
     compileSdk = 36
+    // Same NDK as :llm, so AGP can strip debug symbols from the packaged native libraries.
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "io.github.naumanbutt2002.offlineassistant"
@@ -38,7 +40,8 @@ android {
     }
 }
 
-kotlin { jvmToolchain(17) }
+// Target Java 17 bytecode without requiring a JDK 17 toolchain on the machine (Gradle runs on JDK 21).
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
     implementation(project(":llm"))
