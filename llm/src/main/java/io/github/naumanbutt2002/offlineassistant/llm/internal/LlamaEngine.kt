@@ -55,7 +55,7 @@ internal class LlamaEngine(context: Context) : LlmEngine {
 
     override val isLoaded: Boolean get() = loaded
 
-    override suspend fun load(modelPath: String, config: LlmConfig): LoadStats {
+    override suspend fun load(modelPath: String, config: LlmConfig, onProgress: (Float) -> Unit): LoadStats {
         loadRequests.incrementAndGet()
         stop() // don't wait for a running reply to finish
         return mutex.withLock {
@@ -83,6 +83,7 @@ internal class LlamaEngine(context: Context) : LlmEngine {
                     config.temperature,
                     config.topK,
                     config.topP,
+                    LoadProgressListener(onProgress),
                 )
                 val loadMs = (System.nanoTime() - start) / 1_000_000
                 when (rc) {

@@ -1,0 +1,22 @@
+Offline Assistant
+Copyright 2026 Muhammad Nauman
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party software:
+
+- llama.cpp and ggml (https://github.com/ggml-org/llama.cpp), MIT License,
+  Copyright (c) 2023-2026 The ggml authors. Included as a git submodule in third_party/llama.cpp.
+- Inter (https://github.com/rsms/inter), SIL Open Font License 1.1,
+  Copyright 2020 The Inter Project Authors.
+- Space Grotesk (https://github.com/floriankarsten/space-grotesk), SIL Open Font License 1.1,
+  Copyright 2020 The Space Grotesk Project Authors.
+- JetBrains Mono (https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1,
+  Copyright 2020 The JetBrains Mono Project Authors.
+- AndroidX, Jetpack Compose, Kotlin and kotlinx.coroutines, Apache License 2.0.
+
+The full licence texts ship in the app (Settings > Open-source licences) and in
+app/src/main/assets/licenses/.
+
+Model weights (for example Gemma 3) are not part of this repository or the app. They are files the user
+provides and keep their own terms (Gemma: https://ai.google.dev/gemma/terms).

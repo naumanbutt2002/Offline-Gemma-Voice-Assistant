@@ -4,4 +4,11 @@
     <style name="Theme.OfflineAssistant" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>
+
+    <!-- Launch theme: the system splash shows the app icon on paper, then hands over to the app. -->
+    <style name="Theme.OfflineAssistant.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.OfflineAssistant</item>
+    </style>
 </resources>

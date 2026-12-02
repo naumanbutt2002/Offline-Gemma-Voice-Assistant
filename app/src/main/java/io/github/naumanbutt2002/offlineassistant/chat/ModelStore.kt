@@ -44,6 +44,14 @@ class ModelStore(private val context: Context) {
             .sortedByDescending { it.lastModified }
     }
 
+    /** Deletes a model file from either folder. Blocking. Returns false if the file is still there. */
+    fun delete(model: ModelFile): Boolean {
+        val file = File(model.path)
+        val folders = listOfNotNull(importDir, context.getExternalFilesDir("models"))
+        if (folders.none { file.parentFile?.canonicalPath == it.canonicalPath }) return false
+        return file.delete() || !file.exists()
+    }
+
     /** Removes leftovers of an import that was interrupted by process death. Blocking. */
     fun deletePartialImports() {
         importDir.listFiles { file -> file.name.endsWith(PARTIAL) }?.forEach(File::delete)
