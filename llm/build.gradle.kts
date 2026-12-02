@@ -53,7 +53,8 @@ android {
     }
 }
 
-kotlin { jvmToolchain(17) }
+// Target Java 17 bytecode without requiring a JDK 17 toolchain on the machine (Gradle runs on JDK 21).
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
     implementation(libs.androidx.core.ktx)
