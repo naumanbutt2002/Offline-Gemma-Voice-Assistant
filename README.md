@@ -119,11 +119,11 @@
 ```mermaid
 flowchart LR
   UI["📱 Compose UI<br/>chat · first run · settings"] --> VM["⚙️ ChatViewModel<br/>StateFlow"]
-  VM -->|"load · generate · stop"| ENG["🧩 LlmEngine<br/>Kotlin, one native thread"]
-  ENG -->|JNI| JNI["🔧 llm_jni.cpp<br/>chat template · KV reuse · UTF-8"]
-  JNI --> LL["🦙 llama.cpp + ggml<br/>arm64 CPU kernels"]
-  LL -->|mmap| GGUF[("💾 Gemma 3 1B<br/>Q4_K_M .gguf")]
-  ENG -->|"tokens + stats (Flow)"| VM
+  VM -->|load, generate, stop| ENG["🧩 LlmEngine<br/>Kotlin, one native thread"]
+  ENG -->|JNI| NATIVE["🔧 llm_jni.cpp<br/>chat template · KV reuse · UTF-8"]
+  NATIVE --> LLAMA["🦙 llama.cpp and ggml<br/>arm64 CPU kernels"]
+  LLAMA -->|mmap| MODEL[("💾 Gemma 3 1B<br/>Q4_K_M GGUF file")]
+  ENG -->|tokens and stats| VM
 ```
 
 1. **Format**: the conversation goes through the model's own chat template (Gemma folds the system prompt into the
