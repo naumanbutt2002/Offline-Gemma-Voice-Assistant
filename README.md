@@ -10,10 +10,13 @@ There is no cloud, no account, and no `INTERNET` permission in the app manifest.
 - Multi-turn conversations: the earlier turns stay in llama.cpp's KV cache, so a follow-up question only
   evaluates the new tokens
 - English and Hindi text (the model answers in the language you write in)
-- A stats line under every reply: time to first token, tokens per second, prompt tokens (and how many were
-  cached), and the app's peak RAM
+- A short stats line under every reply (time to first word, tokens per second, peak RAM); tap it for the full
+  measurement, including prompt tokens reused from the cache
+- Copy and try again on the latest reply; stop at any time
+- First-run flow: model import from the system file picker (or `adb push` for development), import progress,
+  real load progress from llama.cpp, and clear error screens with next steps
 - CPU threads chosen from the phone's core layout (the fast cores only, leaving two cores for the UI)
-- Model import from the system file picker, or `adb push` for development
+- Light and dark themes in the app's own "Ink & Teal" style, with optional wallpaper colours on Android 12+
 - Android backup turned off, so chats are never copied off the device
 
 Measured numbers, with the device each one came from, are in [BENCHMARKS.md](BENCHMARKS.md).

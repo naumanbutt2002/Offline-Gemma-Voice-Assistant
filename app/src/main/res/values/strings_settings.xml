@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings and open-source licences screens. Prefixed "prefs_" so they never collide with strings.xml. -->
+<resources>
+    <string name="prefs_title">Settings</string>
+    <string name="prefs_back">Back</string>
+    <string name="prefs_expanded">Expanded</string>
+    <string name="prefs_collapsed">Collapsed</string>
+    <string name="prefs_open_in_browser">Open in browser</string>
+    <string name="prefs_no_browser">No browser app found. The address is %1$s</string>
+    <string name="prefs_no_file_picker">No file picker found on this phone.</string>
+
+    <!-- Section headers (shown upper-case). -->
+    <string name="prefs_section_model">Model</string>
+    <string name="prefs_section_performance">Performance</string>
+    <string name="prefs_section_appearance">Appearance</string>
+    <string name="prefs_section_privacy">Privacy</string>
+    <string name="prefs_section_about">About</string>
+
+    <!-- Model card. -->
+    <string name="prefs_model_params">%1$s params</string>
+    <string name="prefs_model_in_use">In use · loaded in %1$s</string>
+    <string name="prefs_model_loading">Loading…</string>
+    <string name="prefs_model_loading_percent">Loading… %1$d%%</string>
+    <string name="prefs_model_failed">Couldn\'t load</string>
+    <string name="prefs_model_retry">Try again</string>
+    <string name="prefs_model_scanning">Looking for models…</string>
+    <string name="prefs_model_none_title">No model yet</string>
+    <string name="prefs_model_none_body">Import a .gguf model file, such as Gemma 3 1B instruct (Q4_K_M).</string>
+    <string name="prefs_model_details">Details</string>
+    <string name="prefs_model_details_show">Show details</string>
+    <string name="prefs_model_details_hide">Hide details</string>
+    <string name="prefs_detail_model">Model</string>
+    <string name="prefs_detail_context">Context</string>
+    <plurals name="prefs_detail_context_value">
+        <item quantity="one">%1$d token</item>
+        <item quantity="other">%1$d tokens</item>
+    </plurals>
+    <string name="prefs_detail_threads">Threads</string>
+    <string name="prefs_detail_ram">Memory after load</string>
+    <string name="prefs_detail_file">File</string>
+    <string name="prefs_detail_source">Added</string>
+    <string name="prefs_source_imported">Imported in the app</string>
+    <string name="prefs_source_adb">Copied with adb</string>
+    <string name="prefs_detail_cpu">CPU features</string>
+    <string name="prefs_model_delete_current">Delete from phone</string>
+    <string name="prefs_other_models">Other models on this phone</string>
+    <string name="prefs_delete_model_cd">Delete %1$s</string>
+    <string name="prefs_import_another">Import another .gguf model</string>
+    <string name="prefs_import_first">Import a .gguf model</string>
+    <string name="prefs_importing">Importing %1$s…</string>
+
+    <!-- Delete confirmation. -->
+    <string name="prefs_delete_title">Delete %1$s?</string>
+    <string name="prefs_delete_body">%1$s (%2$s) will be removed from this phone. To use it again, you would need to add the file again.</string>
+    <string name="prefs_delete_body_in_use">It\'s the model in use, so the current chat will be cleared.</string>
+    <string name="prefs_delete_confirm">Delete</string>
+    <string name="prefs_cancel">Cancel</string>
+
+    <!-- Performance. -->
+    <string name="prefs_threads">CPU threads</string>
+    <string name="prefs_threads_auto">Auto</string>
+    <string name="prefs_threads_auto_count">Auto · %1$d</string>
+    <string name="prefs_threads_help">Auto uses this phone’s fast cores and leaves two free, so the screen stays smooth.</string>
+    <string name="prefs_memory">Conversation memory</string>
+    <string name="prefs_memory_option">%1$s tokens</string>
+    <string name="prefs_memory_help">More lets longer chats fit but uses more memory. Changing it reloads the model.</string>
+
+    <!-- Appearance. -->
+    <string name="prefs_theme_system">System</string>
+    <string name="prefs_theme_light">Light</string>
+    <string name="prefs_theme_dark">Dark</string>
+    <string name="prefs_wallpaper">Wallpaper colours</string>
+    <string name="prefs_wallpaper_subtitle">Android 12 and newer</string>
+
+    <!-- Privacy. -->
+    <string name="prefs_privacy_no_internet">No internet permission</string>
+    <string name="prefs_privacy_no_backup">Android backup and transfer off</string>
+    <string name="prefs_privacy_chats_cleared">Chats are cleared when the app closes</string>
+
+    <!-- About. -->
+    <string name="prefs_version">Version</string>
+    <string name="prefs_licences">Open-source licences</string>
+    <string name="prefs_source_code">Source code</string>
+
+    <!-- Licences screen. -->
+    <string name="prefs_licences_title">Open-source licences</string>
+    <string name="prefs_licences_intro">This app is built with these open-source projects. The language model is not part of the app and keeps its own licence.</string>
+    <string name="prefs_licences_section_app">Built with</string>
+    <string name="prefs_licences_section_model">Language model</string>
+    <string name="prefs_licence_show">Show licence</string>
+    <string name="prefs_licence_hide">Hide licence</string>
+    <string name="prefs_licence_loading">Loading…</string>
+    <string name="prefs_licence_error">Couldn\'t read this licence.</string>
+    <string name="prefs_licence_purpose_llama">Runs the language model</string>
+    <string name="prefs_licence_purpose_androidx">App framework, interface and icons</string>
+    <string name="prefs_licence_purpose_inter">Interface font</string>
+    <string name="prefs_licence_purpose_grotesk">Heading font</string>
+    <string name="prefs_licence_purpose_mono">Numbers font</string>
+    <string name="prefs_gemma_title">Gemma 3 models</string>
+    <string name="prefs_gemma_terms">Gemma Terms of Use · ai.google.dev/gemma/terms</string>
+    <string name="prefs_gemma_note">Model weights are not bundled with the app. A Gemma model you add is covered by the Gemma Terms of Use.</string>
+</resources>

@@ -71,4 +71,5 @@
     <string name="import_error_no_space">Not enough free space: the model needs %1$s, but only %2$s is free.</string>
     <string name="import_error_open">Could not open %1$s.</string>
     <string name="import_error_failed">Import failed: %1$s</string>
+    <string name="delete_model_failed">Could not delete %1$s</string>
 </resources>
