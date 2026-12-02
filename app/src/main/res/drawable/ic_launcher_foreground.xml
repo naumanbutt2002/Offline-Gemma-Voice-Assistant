@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A chat bubble with a processor chip inside: the assistant lives on the phone's own chip.
+    One even-odd path, so the chip is cut out of the bubble and the same drawable works as the
+    themed (monochrome) icon layer.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M40,32 H68 A10,10 0 0 1 78,42 V60 A10,10 0 0 1 68,70 H48 L36,80 L40,70 A10,10 0 0 1 30,60 V42 A10,10 0 0 1 40,32 Z
+            M44,41 H64 V61 H44 Z
+            M40,44 h4 v2 h-4 Z M40,50 h4 v2 h-4 Z M40,56 h4 v2 h-4 Z
+            M64,44 h4 v2 h-4 Z M64,50 h4 v2 h-4 Z M64,56 h4 v2 h-4 Z
+            M47,37 h2 v4 h-2 Z M53,37 h2 v4 h-2 Z M59,37 h2 v4 h-2 Z
+            M47,61 h2 v4 h-2 Z M53,61 h2 v4 h-2 Z M59,61 h2 v4 h-2 Z
+            M49,46 H59 V56 H49 Z" />
+</vector>
